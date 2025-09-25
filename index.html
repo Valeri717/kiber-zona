@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>КиберZona — Филатов Луг</title>
+  <!-- Favicons for desktop, iOS, and Android -->
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+  <link rel="icon" type="image/png" sizes="256x256" href="favicon.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="favicon.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="favicon.png">
+  <link rel="apple-touch-icon" sizes="167x167" href="favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon.png">
+  <link rel="shortcut icon" href="favicon.png">
+  <meta name="theme-color" content="#2a2526">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="Unbounded-Medium.ttf" as="font" type="font/ttf" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    @font-face{font-family:'Unbounded'; src:url('Unbounded-Medium.ttf') format('truetype'); font-weight:500; font-style:normal; font-display:swap}
+    :root{--bg:#2a2526;--text:#f3fcfb;--muted:#cfe7e4;--accent:#f25a3c;--line:rgba(255,255,255,.08)}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:'Unbounded', Montserrat, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+    /* Prevent background scroll when mobile menu open */
+    body.no-scroll{overflow:hidden}
+    .container{max-width:1320px;margin:0 auto;padding:0 24px}
+
+    /* Header */
+    .header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;min-height:84px;gap:16px;position:relative}
+    .logo{display:flex;align-items:center;gap:12px;font-weight:800;text-transform:uppercase;font-size:18px;white-space:nowrap}
+    .logo img{display:block;height:40px;width:auto}
+    .logo-dot{width:14px;height:14px;border-radius:50%;background:var(--accent);display:inline-block}
+    nav.header-nav{position:absolute;left:50%;transform:translateX(-50%)}
+    nav ul{list-style:none;display:flex;gap:32px;margin:0;padding:0 0 0 18px}
+    nav a{color:var(--text);text-decoration:none;font-weight:700;text-transform:uppercase;font-size:14px}
+    /* Prevent wrapping in top navigation on narrow screens */
+    nav.header-nav, nav ul, nav a{white-space:nowrap; -webkit-hyphens:none; hyphens:none;}
+    /* Use Montserrat for navigation and mobile menu (not Unbounded) */
+    nav a, .burger, .mobile-menu, .mobile-menu a, .mobile-menu .close-btn{font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    nav a:hover{color:var(--muted)}
+    .burger{display:none;width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--text);align-items:center;justify-content:center;cursor:pointer}
+    .burger span,.burger span:before,.burger span:after{content:"";display:block;width:18px;height:2px;background:var(--text);position:relative;border-radius:2px}
+    .burger span:before{top:-6px;position:relative}
+    .burger span:after{top:4px;position:relative}
+    @media (max-width:1280px){ nav ul{gap:24px} }
+    @media (max-width:1024px){ nav ul{gap:18px} }
+    /* Keep nav text away from the booking button on narrower desktops */
+    @media (max-width:1280px){
+      nav.header-nav{left:150px; right:230px; transform:none; text-align:center}
+      nav ul{justify-content:center}
+    }
+    @media (max-width:1120px){
+      nav ul{gap:14px}
+      nav a{font-size:12px}
+      .cta-outline{padding:10px 20px; font-size:12px}
+    }
+    @media (max-width:980px){
+      nav.header-nav{display:none}
+      .burger{display:inline-flex}
+      .header-inner{min-height:70px; flex-direction:row; align-items:center; justify-content:space-between; gap:8px}
+      .cta-outline{display:none}
+      .logo{font-size:16px; gap:8px}
+      .logo img{height:34px}
+      .logo-dot{width:10px;height:10px}
+      .cta-mobile{display:inline-flex}
+      /* add space below the button to separate from header bottom border */
+      .header{padding-bottom:12px}
+    }
+    /* Ensure full-width CTA under logo from 360px up to tablet (same as <=360px) */
+    @media (min-width:360px) and (max-width:980px){
+      .cta-outline{display:none !important}
+      .cta-mobile{display:inline-flex !important; visibility:visible; opacity:1; width:auto !important; margin-top:10px; padding:14px 32px; font-size:16px}
+      .header{padding-bottom:12px}
+    }
+    .mobile-menu{display:none;position:fixed;inset:70px 0 0 0;background:var(--bg);padding:24px;border-top:1px solid var(--line)}
+    .mobile-menu.open{display:block}
+    .mobile-menu{z-index:30}
+    .mobile-menu ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+    .mobile-menu a{color:var(--text);text-decoration:none;font-weight:700;text-transform:uppercase;font-size:16px;display:block;padding:10px 10px 10px 24px}
+    .mobile-menu .close-btn{position:absolute;top:14px;right:16px;width:40px;height:40px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--text);font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+    /* Backdrop for mobile menu */
+    .backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);-webkit-backdrop-filter:saturate(80%) blur(1px);backdrop-filter:saturate(80%) blur(1px);z-index:25}
+    .backdrop.open{display:block}
+
+    /* Header CTA */
+    .cta-outline{display:inline-flex;align-items:center;justify-content:center;padding:12px 26px;border:2px solid #00e5ff;background:#00e5ff;color:#111;text-decoration:none;font-weight:800;text-transform:uppercase;border-radius:999px;letter-spacing:.04em;margin-left:12px;text-align:center}
+    .cta-outline:hover{background:#00d3ec;color:#111;border-color:#00d3ec}
+    .cta-mobile{display:none;align-items:center;justify-content:center;padding:14px 32px;border:2px solid #00e5ff;background:#00e5ff;color:#111;text-decoration:none;font-weight:800;text-transform:uppercase;border-radius:999px;letter-spacing:.04em;font-size:16px;text-align:center}
+    .cta-mobile:hover{background:#00d3ec;color:#111;border-color:#00d3ec}
+
+    main{padding:64px 0}
+    /* Hero */
+    .hero{padding:0;text-align:center}
+    .hero .hero-title{margin:0 0 16px;font-weight:800;line-height:1.05;letter-spacing:.01em;font-size:clamp(36px,6vw + 12px,92px);text-transform:uppercase}
+    .hero .muted{color:var(--muted)}
+    .hero .accent{color:#00e5ff}
+    .hero .row{display:block}
+    .hero .phone{margin-top:22px;font-weight:800;font-size:clamp(22px,2vw + 14px,40px)}
+
+    /* Features */
+    .features{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px}
+    .feature-card{background:#1f1b1c;border:1px solid var(--line);border-radius:24px;padding:28px;text-align:left}
+    .feature-title{margin:0 0 10px;font-size:40px;line-height:1;text-transform:uppercase;font-weight:800;color:var(--muted)}
+    .feature-sub{margin:0;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em;opacity:.9}
+
+    /* Big image */
+    .image-block{margin:28px 0 48px}
+    .image-frame{overflow:hidden;border-radius:24px;border:1px solid var(--line)}
+    .image-frame img{display:block;width:100%;height:auto}
+
+    /* DJ */
+    .dj-banner{margin:40px 0 8px}
+    .dj-card{background:#1f1b1c;border:1px solid var(--line);border-radius:20px;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .dj-left{text-transform:uppercase;font-weight:800;color:var(--muted);font-size:28px}
+    .dj-right{text-align:right;color:#f600ff;font-weight:800;font-size:16px;text-transform:uppercase;line-height:1.4}
+    .about-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+    .about-card .muted-text{font-size:clamp(16px, 1.4vw, 20px)}
+    .highlight{color:#00e5ff;font-weight:800;font-size:clamp(18px, 1.8vw, 24px)}
+
+    /* Marquee (gradient brand styling) */
+    .marquee-wrap{position:relative}
+    .marquee-wrap::before, .marquee-wrap::after{content:""; position:absolute; left:0; right:0; height:3px; pointer-events:none; z-index:1}
+    .marquee-wrap::before{top:0; background:linear-gradient(90deg, #f600ff, #00e5ff)}
+    .marquee-wrap::after{bottom:0; background:linear-gradient(90deg, #00e5ff, #f600ff)}
+    .marquee{position:relative; display:flex; align-items:center; padding:16px 0}
+    .marquee .track{ 
+      background:linear-gradient(90deg, #f600ff 0%, #b500ff 35%, #00e5ff 70%, #f600ff 100%);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      background-size:200% 100%;
+      animation:scroll 25s linear infinite, gradientShift 6s linear infinite;
+      filter: drop-shadow(0 2px 8px rgba(246,0,255,.35));
+      line-height:1.2;
+    }
+    .marquee::after{content:""; position:absolute; inset:0; background: radial-gradient(150% 120% at 100% 0%, rgba(246,0,255,.08), rgba(0,229,255,.06) 35%, transparent 60%); pointer-events:none}
+    @keyframes gradientShift{ from{ background-position:0% 0 } to{ background-position:200% 0 } }
+    @media (prefers-reduced-motion: reduce){
+      .marquee .track{animation:scroll 25s linear infinite}
+    }
+
+    /* Sections */
+    section.section{padding:56px 0;text-align:left}
+    .section h2{margin:0 0 20px;font-size:36px;text-transform:uppercase;font-weight:800;color:var(--muted)}
+    .muted-text{color:var(--muted)}
+    .menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+    .menu-card{background:#1f1b1c;border:1px solid var(--line);border-radius:18px;padding:18px}
+    .menu-card h3{margin:0 0 8px;text-transform:uppercase;font-size:18px;color:var(--muted)}
+    .menu-item{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px dashed #ffffff25}
+    .menu-item:first-of-type{border-top:none}
+    .menu-name{font-weight:600}
+    .menu-price{white-space:nowrap;color:#fff;font-weight:800}
+    .menu-note{font-size:12px;color:var(--muted);margin-top:6px}
+    @media (max-width:1200px){.menu-grid{grid-template-columns:repeat(3,1fr)}}
+    @media (max-width:1024px){.menu-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){
+      /* layout */
+      .container{padding:0 10px}
+      main.container, section.section { display:flex; flex-direction:column; align-items:center; text-align:center; }
+      section.section{padding:40px 0}
+      /* prevent hero text from overflowing on small screens */
+      .hero, .hero .hero-title, .hero .row, .hero .sub{max-width:100%; overflow-wrap:anywhere; word-break:break-word; white-space:normal}
+      .menu-grid{grid-template-columns:1fr; justify-items:stretch; width:100%}
+      .features{grid-template-columns:1fr; justify-items:stretch; width:100%}
+      .feature-title{font-size:28px}
+      .menu-item{flex-direction:column;align-items:center;gap:4px}
+      .footer-inner{flex-direction:column; text-align:center}
+      .footer-links{justify-content:center}
+      .footer-phone{white-space:normal; word-break:break-word}
+      .dj-card, .jobs-card, .menu-card, .image-frame, .gallery { width:100%; max-width:640px; margin:0 auto }
+      /* menu cards full width on small screens */
+      .menu-card{max-width:none; width:100%}
+      .menu-name, .menu-price, .feature-title, .jobs-title { overflow-wrap:anywhere; word-break:break-word }
+      .about-card{align-items:center}
+      .jobs-form .field, .jobs-form .btn { width:100% }
+      /* contacts */
+      #contacts .menu-grid{display:flex;flex-direction:column;align-items:stretch;gap:16px}
+      #contacts .menu-card{width:100%;max-width:none}
+      /* marquee */
+      .marquee{gap:24px;padding:10px 0;font-size:12px}
+      .marquee-wrap{border-top:4px solid #00e5ff;border-bottom:4px solid #00e5ff;margin:0}
+      .marquee .track{animation-duration:38s}
+      /* center section titles; dj-card left-aligned, right part centered */
+      .section-title{justify-content:center}
+      .dj-card{justify-content:flex-start; text-align:left}
+      .dj-right{text-align:center; font-weight:800; color:#f600ff; font-size:16px; white-space:nowrap; -webkit-hyphens:none; hyphens:none; word-break:keep-all; overflow-wrap:normal}
+    }
+
+    /* Ultra-small phones support (down to ~300px) */
+    @media (max-width:360px){
+      .container{padding:0 10px}
+      /* Match ultra-small sizing with 300px breakpoint */
+      .hero .hero-title{font-size:clamp(22px, 6vw + 6px, 36px)}
+      .hero, .hero .hero-title, .hero .row{max-width:100%; overflow-wrap:anywhere; word-break:break-word}
+      .hero .row, .hero .accent{white-space:normal}
+      .hero .phone{font-size:14px}
+      .hero .sub{font-size:12px}
+      .feature-title{font-size:22px}
+      .jobs-title{font-size:28px}
+      .input, .select{height:48px}
+      .btn{height:46px}
+      .section h2{font-size:24px}
+      .section-title h2{font-size:26px}
+      .logo{font-size:14px}
+      .logo img{height:28px}
+      .dj-left{font-size:22px}
+      .dj-right{font-size:11px}
+      .marquee{font-size:11px; gap:16px}
+      #contacts .menu-card{max-width:420px}
+      /* Hide header CTA near logo to avoid duplicate on tiny screens */
+      .cta-outline{display:none !important}
+      /* CTA under logo on very small phones */
+      .cta-mobile{display:inline-flex; width:100%; margin-top:10px; padding:14px 28px; font-size:16px}
+    }
+    @media (max-width:300px){
+      .container{padding:0 10px}
+      .hero .hero-title{font-size:20px}
+      .section h2{font-size:24px}
+      .section-title h2{font-size:26px}
+      nav a{font-size:12px}
+      #contacts .menu-card{max-width:360px}
+      /* Ensure header CTA stays hidden at 300px and below */
+      .cta-outline{display:none !important}
+      .cta-mobile{display:inline-flex; width:100%; margin-top:10px; padding:14px 24px; font-size:15px}
+      .logo{font-size:14px}
+      .logo img{height:26px}
+      .dj-left{font-size:22px}
+      .dj-right{font-size:11px}
+    }
+
+    /* Small phones: from 301px up to tablets breakpoint */
+    @media (min-width:301px) and (max-width:640px){
+      .hero .hero-title{font-size:clamp(32px, 9vw + 12px, 56px); line-height:1.06; overflow-wrap:anywhere; word-break:break-word; -webkit-hyphens:auto; hyphens:auto; white-space:normal}
+      .hero .row{overflow-wrap:anywhere; word-break:break-word; -webkit-hyphens:auto; hyphens:auto; white-space:normal}
+      .hero .row{font-size:clamp(20px, 6vw + 2px, 28px); line-height:1.12}
+      .hero .phone{font-size:19px}
+      .hero .sub{font-size:14px}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .marquee .track{animation:none}
+    }
+
+    /* Interior gallery */
+    .section-title { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:18px; }
+    .section-title h2 { margin:0; font-size:48px; letter-spacing:.02em; }
+    /* Stylish title accent stripes */
+    .title-accent { display:flex; gap:10px; color:#f600ff; opacity:.95; align-items:center }
+    .title-accent span { width:32px; height:6px; background:linear-gradient(90deg, #f600ff 0%, #b500ff 45%, #00e5ff 100%); border-radius:999px; display:inline-block; box-shadow:0 2px 10px rgba(246,0,255,.35); position:relative; overflow:hidden }
+    .title-accent span::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 100%); transform:skewX(-20deg); background-size:200% 100%; background-position:-150% 0; animation:accentShine 2.6s linear infinite }
+    .title-accent span:nth-child(odd){ width:40px }
+    .title-accent span:nth-child(3n){ height:8px }
+    .title-accent span:nth-child(4n){ transform:skewX(-14deg) }
+    @keyframes accentShine { from{ background-position:-150% 0 } to{ background-position:150% 0 } }
+    @media (prefers-reduced-motion: reduce){ .title-accent span::after{ animation:none } }
+
+    .gallery { display:grid; gap:24px; grid-template-columns: 1fr 1fr 1fr; grid-auto-rows: minmax(180px, 24vw); }
+    .gallery figure { margin:0; border-radius:20px; overflow:hidden; border:1px solid var(--line); background:#1f1b1c; }
+    .gallery img { display:block; width:100%; height:100%; object-fit:cover; }
+    /* Mosaic layout similar to reference */
+    .gallery .tall { grid-row: span 2; }
+    .gallery .wide { grid-column: span 2; }
+    .gallery .hero { grid-column: span 2; grid-row: span 2; }
+
+    /* Gallery visual enhancements (non-intrusive) */
+    :root{
+      --gallery-glow:#f600ff;
+      --gallery-accent:#00e5ff;
+      --gallery-shadow:0 8px 24px rgba(0,0,0,.28);
+      --gallery-shadow-hover:0 18px 48px rgba(0,0,0,.38);
+      --gallery-anim: cubic-bezier(.22,.61,.36,1);
+    }
+    .gallery{contain:layout paint;}
+    .gallery figure{isolation:isolate; box-shadow:var(--gallery-shadow); backdrop-filter:saturate(110%) blur(6px)}
+    .gallery figure::after{content:""; position:absolute; inset:0; pointer-events:none; background: radial-gradient(120% 120% at 100% 0%, rgba(246,0,255,.15) 0%, rgba(0,229,255,.12) 35%, transparent 65%); opacity:.0; transition:opacity .35s var(--gallery-anim)}
+    .gallery figure::before{content:""; position:absolute; inset:auto auto 0 0; width:100%; height:4px; background:linear-gradient(90deg, var(--gallery-glow), var(--gallery-accent)); opacity:.0; filter:blur(6px); transition:opacity .35s var(--gallery-anim)}
+    @media (hover:hover){
+      .gallery figure{transition:transform .45s var(--gallery-anim), box-shadow .45s var(--gallery-anim), border-color .45s var(--gallery-anim)}
+      .gallery figure:hover{transform:translateY(-6px) scale(1.015); box-shadow:var(--gallery-shadow-hover); border-color:color-mix(in oklab, var(--gallery-glow) 45%, #ffffff 0%)}
+      .gallery figure:hover::after{opacity:.9}
+      .gallery figure:hover::before{opacity:.8}
+      .gallery img{transition:transform .6s var(--gallery-anim), filter .6s var(--gallery-anim)}
+      .gallery figure:hover img{transform:scale(1.06); filter:brightness(1.03) contrast(1.14)}
+    }
+    @media (prefers-reduced-motion: reduce){
+      .gallery figure, .gallery img{transition:none !important}
+      .gallery figure:hover, .gallery figure:hover img{transform:none}
+    }
+
+    @media (max-width:1100px){
+      .section-title h2 { font-size:38px; }
+      .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 200px; }
+      .gallery .hero { grid-column: span 2; }
+    }
+    @media (max-width:640px){
+      .section-title { align-items:center; }
+      .section-title h2 { font-size:32px; }
+      .title-accent { display:none; }
+      .gallery { grid-template-columns:1fr; grid-auto-rows: 220px; }
+      .gallery .tall, .gallery .wide, .gallery .hero { grid-column:auto; grid-row:auto; }
+    }
+
+    /* Footer */
+    footer{margin-top:56px;border-top:1px solid var(--line)}
+    .footer-inner{display:flex;gap:24px;justify-content:space-between;align-items:center;padding:24px 0;color:var(--muted);text-align:left}
+    .footer-links{display:flex;gap:20px;flex-wrap:wrap}
+    .footer-links a{color:var(--muted);text-decoration:none;text-transform:uppercase;font-weight:700;font-size:12px}
+    .footer-phone{font-weight:800}
+
+    /* Jobs form */
+    .jobs-card{background:#141316;border:1px solid var(--line);border-radius:24px;padding:28px}
+    .jobs-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:32px;align-items:start}
+    .jobs-title{margin:0 0 18px;font-size:48px;letter-spacing:.02em}
+    .field{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+    .label{font-weight:700;color:var(--muted);text-transform:uppercase;font-size:12px;letter-spacing:.08em}
+    .input, .select{height:52px;background:#0f1113;border:1px solid #1f2326;border-radius:10px;color:var(--text);padding:0 16px;font-weight:600;width:100%}
+    .input::placeholder{color:#7f8a8a}
+    .checkboxes{display:flex;flex-wrap:wrap;gap:16px 28px;margin:8px 0 10px}
+    .checkbox{display:inline-flex;align-items:center;gap:10px}
+    .checkbox input{width:18px;height:18px;border-radius:4px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 22px;border-radius:10px;background:#0f1113;border:1px solid #2a3033;color:var(--text);font-weight:800;text-transform:uppercase;cursor:pointer}
+    .btn:hover{background:#171a1d}
+    .jobs-aside{color:var(--text)}
+    .jobs-aside .email{font-weight:800;font-size:22px}
+    .jobs-aside .phone{font-weight:800;font-size:22px;margin-top:6px}
+    .jobs-note{margin-top:10px;color:var(--muted);font-size:12px;max-width:420px}
+    @media (max-width:980px){.jobs-grid{grid-template-columns:1fr}.jobs-title{font-size:40px}}
+    @media (max-width:640px){.btn{width:100%}.jobs-title{font-size:34px}.jobs-card{padding:20px}.feature-card{padding:20px}}
+
+    /* (Removed long underline for #prices and #menu; using right-side stripes like Interior) */
+    /* Glowing gradient titles for Interior, Prices, Menu (no layout changes) */
+    /* (Reverted: keep original headings without gradient glow) */
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="На главную">
+        <img src="logo.jpg" alt="КиберZona" />
+      </a>
+      <nav class="header-nav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="#about">О нас</a></li>
+          <li><a href="#menu">Меню</a></li>
+          <li><a href="#jobs">Вакансии</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+          <li><a href="#rules">Правила посещения</a></li>
+        </ul>
+      </nav>
+      <a class="cta-outline" href="https://t.me/@kiberzona1" target="_blank" rel="noopener">Забронировать</a>
+      <button class="burger" id="burger" aria-label="Открыть меню"><span></span></button>
+    </div>
+    <div class="container" style="display:flex;justify-content:center;">
+      <a class="cta-mobile" href="https://t.me/@kiberzona1" target="_blank" rel="noopener">Забронировать</a>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <button class="close-btn" id="closeMenu" aria-label="Закрыть меню">✕</button>
+      <ul>
+        <li><a href="#prices">Цены</a></li>
+        <li><a href="#about">О нас</a></li>
+        <li><a href="#menu">Меню</a></li>
+        <li><a href="#jobs">Вакансии</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+        <li><a href="#rules">Правила посещения</a></li>
+        <li><a href="https://t.me/@kiberzona1" target="_blank" rel="noopener">Забронировать</a></li>
+      </ul>
+    </div>
+    <div class="backdrop" id="menuBackdrop" aria-hidden="true"></div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-title">
+        <div class="row muted accent">КиберЗона - место</div>
+        <div class="row">где рождаются</div>
+        <div class="row"><span class="accent">киберспортсмены!</span></div>
+      </div>
+      <div class="sub">м. Филатов Луг, ул Красулинская 20</div>
+      <div class="phone">+7 (926) 771-27-77</div>
+      <section class="features" aria-label="Ключевые зоны">
+        <article class="feature-card">
+          <h3 class="feature-title">Общий зал</h3>
+          <p class="feature-sub">комната на 15 игровых мест и две консоли PS5</p>
+        </article>
+        <article class="feature-card">
+          <h3 class="feature-title">BOOT‑CAMP</h3>
+          <p class="feature-sub">комната на 5 игровых мест</p>
+        </article>
+      </section>
+      <section class="image-block" aria-label="Интерьер">
+        <div class="image-frame">
+          <img src="zagruzhennoe-5.png" alt="Интерьер лаунж-бара">
+        </div>
+      </section>
+      <section class="dj-banner" aria-label="DJ-сет">
+        <div class="dj-card">
+          <div class="dj-left">Работаем каждый день</div>
+          <div class="dj-right"><span classs="24hours"
+            >24 часа</span></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div class="marquee-wrap" aria-label="Промо-линия">
+    <div class="container">
+      <div class="marquee" role="marquee" aria-live="off">
+        <div class="track">С ПОНЕДЕЛЬНИКА ПО ЧЕТВЕРГ · СКИДКА 5% С 12:00 ДО 16:00 · С ПОНЕДЕЛЬНИКА ПО ЧЕТВЕРГ · СКИДКА 5% С 12:00 ДО 16:00</div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section id="about" class="section">
+      <h2>О нас</h2>
+      <div class="dj-card about-card">
+        <div class="muted-text"><span class="highlight">240Гц</span> мониторы: Никаких лагов — только победа!</div>
+        <div class="muted-text"><span class="highlight">RTX 5060 Ti</span>: Стабильный FPS в самых динамичных сценах!</div>
+        <div class="muted-text"><span class="highlight">Intel Core i5-14600KF</span>: Быстрая обработка данных — киберспорт без компромиссов!</div>
+        <div class="muted-text">Оборудование для победы: <span class="highlight">240Гц</span>, <span class="highlight">RTX 5060 Ti</span>, <span class="highlight">Core i5</span>!</div>
+      </div>
+    </section>
+
+    <section id="prices" class="section">
+      <div class="section-title">
+        <h2>Цены</h2>
+        <div class="title-accent" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="menu-grid">
+          <div class="menu-card">
+            <h3>Общий зал</h3>
+            <div class="menu-item"><span class="menu-name">130 ₽</span></div>
+          </div>
+          <div class="menu-card">
+            <h3>VIP зал</h3>
+            <div class="menu-item"><span class="menu-name">250 ₽</span></div>
+          </div>
+          <div class="menu-card">
+            <h3>PS5</h3>
+            <div class="menu-item"><span class="menu-name">300 ₽</span></div>
+          </div>
+        </div>
+      </section>
+
+    <section id="menu" class="section">
+      <div class="section-title">
+        <h2>Меню</h2>
+        <div class="title-accent" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <h3>Энергетики</h3>
+          <div class="menu-item"><span class="menu-name">1</span><span class="menu-price">0 ₽</span></div>
+          <div class="menu-item"><span class="menu-name">2</span><span class="menu-price">0 ₽</span></div>
+          <div class="menu-item"><span class="menu-name">3</span><span class="menu-price">0 ₽</span></div>
+          <div class="menu-item"><span class="menu-name">4</span><span class="menu-price">0 ₽</span></div>
+        </div>
+        <div class="menu-card">
+          <h3>Лимонады</h3>
+          <div class="menu-item"><span class="menu-name">1</span><span class="menu-price">0 ₽</span></div>
+          <div class="menu-item"><span class="menu-name">2</span><span class="menu-price">0 ₽</span></div>
+          <div class="menu-item"><span class="menu-name">3</span><span class="menu-price">0 ₽</span></div>
+        </div>
+        <div class="menu-card">
+          <h3>Фастфуд</h3>
+          <div class="menu-item"><span class="menu-name">1</span><span class="menu-price">0 ₽</span></div>
+          <div class="menu-item"><span class="menu-name">2</span><span class="menu-price">0 ₽</span></div>
+          <div class="menu-item"><span class="menu-name">3</span><span class="menu-price">0 ₽</span></div>
+        </div>
+        <div class="menu-card">
+          <h3>Кофе</h3>
+          <div class="menu-item"><span class="menu-name">Эспрессо</span><span class="menu-price">160 ₽</span></div>
+          <div class="menu-item"><span class="menu-name">Американо</span><span class="menu-price">240 ₽</span></div>
+          <div class="menu-item"><span class="menu-name">Капучино</span><span class="menu-price">280 ₽</span></div>
+          <div class="menu-item"><span class="menu-name">Латте</span><span class="menu-price">280 ₽</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="interior" class="section">
+      <div class="section-title">
+        <h2>Интерьер</h2>
+        <div class="title-accent" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure class="tall"><img src="hype4.jpg" alt="Интерьер 1"></figure>
+        <figure class="hero"><img src="hype4.jpg" alt="Интерьер 2"></figure>
+        <figure class="tall"><img src="hype4.jpg" alt="Интерьер 3"></figure>
+        <figure><img src="hype4.jpg" alt="Интерьер 4"></figure>
+        <figure><img src="hype4.jpg" alt="Интерьер 5"></figure>
+        <figure class="wide"><img src="hype4.jpg" alt="Интерьер 6"></figure>
+      </div>
+    </section>
+
+    <section id="jobs" class="section">
+      <div class="jobs-card jobs-grid">
+        <div class="jobs-aside">
+          <h2 class="jobs-title">Вакансии</h2>
+          <div class="email">kiber-zona1@ya.ru</div>
+          <div class="phone">+7 (926) 771-27-77</div>
+          <p class="jobs-note">Свяжитесь с нами, если вы хотите дать обратную связь или предложить сотрудничество.</p>
+        </div>
+        <form class="jobs-form">
+          <input type="text" name="company" id="company" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-5000px;opacity:0;height:0;width:0;pointer-events:none">
+          <div class="field">
+            <label class="label" for="name">Ваше имя</label>
+            <input class="input" id="name" name="name" type="text" placeholder="Иван Иванов" required>
+          </div>
+          <div class="field">
+            <label class="label" for="phone">Ваш телефон</label>
+            <input class="input" id="phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required>
+          </div>
+          <div class="field">
+            <span class="label">Вакансия</span>
+            <div class="checkboxes">
+              <label class="checkbox"><input type="checkbox" name="role" value="мастер">Оператор ПК</label>
+              <label class="checkbox"><input type="checkbox" name="role" value="официант">Дневная смена</label>
+              <label class="checkbox"><input type="checkbox" name="role" value="официант">Ночная смена</label>
+            </div>
+          </div>
+          <button class="btn" type="submit">Отправить</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="contacts" class="section">
+      <h2>Контакты</h2>
+      <div class="menu-grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="menu-card"><div class="menu-note">Адрес</div><div>м. Филатов Луг, ул Красулинская 20</div></div>
+        <div class="menu-card"><div class="menu-note">Телефон</div><div class="footer-phone">+7 (926) 771-27-77</div></div>
+        <div class="menu-card"><div class="menu-note">Почта</div><div>kiber-zona1@ya.ru</div></div>
+      </div>
+    </section>
+
+    <section id="rules" class="section">
+      <h2>Правила посещения</h2>
+      <p class="muted-text">Пожалуйста, соблюдайте правила заведения. Мы заботимся о комфорте каждого гостя.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="#about">О нас</a>
+        <a href="#menu">Меню</a>
+        <a href="#jobs">Вакансии</a>
+        <a href="#contacts">Контакты</a>
+        <a href="#rules">Правила посещения</a>
+      </div>
+      <div class="footer-phone">+7 (926) 771‑27‑77</div>
+    </div>
+  </footer>
+
+  <script>
+    const burger=document.getElementById('burger');
+    const mobileMenu=document.getElementById('mobileMenu');
+    const closeMenu=document.getElementById('closeMenu');
+    const menuBackdrop=document.getElementById('menuBackdrop');
+    const mobileLinks=mobileMenu.querySelectorAll('a[href]');
+    burger.addEventListener('click',()=>{
+      mobileMenu.classList.toggle('open');
+      if(mobileMenu.classList.contains('open')){document.body.classList.add('no-scroll');menuBackdrop.classList.add('open')}else{document.body.classList.remove('no-scroll');menuBackdrop.classList.remove('open')}
+    });
+    closeMenu.addEventListener('click',()=>{
+      mobileMenu.classList.remove('open');
+      document.body.classList.remove('no-scroll');
+      menuBackdrop.classList.remove('open');
+    });
+    menuBackdrop.addEventListener('click',()=>{
+      mobileMenu.classList.remove('open');
+      document.body.classList.remove('no-scroll');
+      menuBackdrop.classList.remove('open');
+    });
+    mobileLinks.forEach(link=>{
+      link.addEventListener('click',()=>{
+        mobileMenu.classList.remove('open');
+        document.body.classList.remove('no-scroll');
+        menuBackdrop.classList.remove('open');
+      });
+    });
+
+    // Anti-spam state
+    let formMountedAt = Date.now();
+    let lastSubmitAt = 0;
+
+    // Telegram submission via Vercel function
+    const jobsForm = document.querySelector('.jobs-form');
+    if (jobsForm) {
+      jobsForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById('name');
+        const phoneInput = document.getElementById('phone');
+        const honeyInput = document.getElementById('company');
+        const submitBtn = jobsForm.querySelector('.btn');
+        const checkedRoles = Array.from(jobsForm.querySelectorAll('input[name="role"]:checked'));
+        const roles = checkedRoles.map((el) => {
+          const input = el; // HTMLInputElement
+          const label = input.closest('label');
+          return label ? label.textContent.trim() : input.value;
+        });
+
+        const name = nameInput && 'value' in nameInput ? nameInput.value.trim() : '';
+        const phone = phoneInput && 'value' in phoneInput ? phoneInput.value.trim() : '';
+
+        // Anti-spam: honeypot
+        if (honeyInput && honeyInput.value) { alert('Ошибка отправки.'); return; }
+        // Anti-spам: timing (at least 4s on page)
+        if (Date.now() - formMountedAt < 4000) { alert('Пожалуйста, заполните форму корректно.'); return; }
+        // Anti-spам: rate limit (once per 20s)
+        if (Date.now() - lastSubmitAt < 20000) { alert('Слишком частые отправки. Повторите позже.'); return; }
+
+        // Basic validation
+        const nameOk = name.length >= 2 && /[А-Яа-яA-Za-z]/.test(name);
+        const phoneOk = /^\+?\d[\d\s()\-]{6,}$/.test(phone);
+        if (!nameOk) { alert('Введите корректное имя.'); return; }
+        if (!phoneOk) { alert('Введите корректный телефон.'); return; }
+
+        try {
+          lastSubmitAt = Date.now();
+          if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Отправка...'; }
+          const res = await fetch('/api/telegram', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, phone, roles })
+          });
+          if (!res.ok) throw new Error('API error');
+          alert('Заявка отправлена!');
+          if (jobsForm instanceof HTMLFormElement) jobsForm.reset();
+        } catch (err) {
+          console.error(err);
+          alert('Не удалось отправить заявку. Попробуйте позже.');
+        } finally {
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Отправить'; }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
+
+
